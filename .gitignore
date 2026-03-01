@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+
+venv/
+env/
+ENV/
+.venv
+
+*.csv
+*.xlsx
+*.xls
+*.parquet
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDE specific files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+.DS_Store
+Thumbs.db
+
+
+*.log
+
+.env

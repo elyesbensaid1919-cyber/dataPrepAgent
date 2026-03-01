@@ -1,0 +1,45 @@
+# Core LangChain & LangGraph
+langchain>=0.1.0
+langchain-community>=0.0.20
+langchain-core>=0.1.20
+langchain-ollama>=0.0.1
+langgraph>=0.0.20
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+openpyxl>=3.1.0  # For Excel file support
+
+# String Matching & NLP
+rapidfuzz>=3.5.0  # Better than fuzzywuzzy, faster and more accurate
+
+# Data Validation (Optional but Recommended)
+pandera>=0.17.0  # Schema validation
+great-expectations>=0.18.0  # Data quality checks
+ydata-profiling>=4.5.0  # Automated EDA (formerly pandas-profiling)
+
+# Date/Time Utilities
+python-dateutil>=2.8.0
+holidays>=0.35  # For holiday detection
+
+# UI
+streamlit>=1.30.0
+
+# Markdown & Formatting
+tabulate>=0.9.0  # For better table formatting
+
+# Environment & Configuration
+python-dotenv>=1.0.0
+
+# Development Tools (Optional)
+pytest>=7.4.0
+black>=23.0.0
+flake8>=6.0.0
+
+# Production Additions (Comment out for development)
+# fastapi>=0.100.0  # For API deployment
+# uvicorn>=0.23.0  # ASGI server
+# redis>=5.0.0  # For session state in production
+# sqlalchemy>=2.0.0  # For database connectivity
+# boto3>=1.28.0  # For AWS S3 storage
+# pydantic>=2.0.0  # Data validation
