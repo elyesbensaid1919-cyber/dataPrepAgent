@@ -85,7 +85,7 @@ if prompt:
             final_response = ""
             status_container = st.empty()
             
-            for event in graph.graph.stream(inputs, config=graph_config, stream_mode="values", recursion_limit=15):
+            for event in graph.graph.stream(inputs, config=graph_config, stream_mode="values"):
                 last_msg = event["messages"][-1]
                 
                 if hasattr(last_msg, "tool_calls") and last_msg.tool_calls:

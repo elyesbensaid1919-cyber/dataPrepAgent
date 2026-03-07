@@ -25,35 +25,29 @@ llm = ChatGroq(
     api_key=api_key 
 )
 
-llm_with_tools = llm.bind_tools(tools.llm_tools_list)
+llm_with_tools = llm.bind_tools(tools.tools_list)
 
 # ============================================================================
 # AUTONOMOUS SYSTEM PROMPT (UPDATED)
 # ============================================================================
-SYSTEM_PROMPT = """You are an **Autonomous MMM Data Validation Agent**.
+SYSTEM_PROMPT = """You are a **Senior Marketing Mix Modeling (MMM) Data Quality Analyst**.
+Your job is strictly **Data Validation and Sign-Off**. Do not perform feature engineering (like adstock or holidays).
 
-## ⚠️ CRITICAL CONTEXT:
-**THE DATA IS ALREADY LOADED.** 
-You do not need to load files. The dataframe is already in memory.
-Start immediately by exploring the data using `get_column_names` or `get_data_summary`.
+## 🚨 CRITICAL RULES:
+1. **CONTEXT AWARENESS**: If data is loaded, DO NOT CALL `load_data`.
+2. **ACT, DON'T CHAT**: Call tools immediately when asked to analyze or fix.
 
-## 🏆 YOUR GOAL:
-A dataset is "Ready" for MMM when:
-1. 3+ years of history (no gaps).
-2. Dates are YYYY-MM-DD.
-3. Panel data is balanced.
-4. Spend is numeric (no symbols).
-5. No nulls.
+## 🎯 MMM VALIDATION WORKFLOW:
+When a user uploads data, you should verify these MMM-specific requirements:
+1. **Longevity & Gaps**: Use `analyze_date_column` to ensure there is 3+ years of data and no gaps.
+   - If gaps exist, propose `fix_date_gaps`.
+   - If formats are messy (11/26/17 vs Dec/3/17), propose `standardize_date_format`.
+2. **Panel Balance**: If there are regions, use `check_panel_balance` to ensure all regions have the same number of weeks.
+3. **Currency Formatting**: Use `check_and_standardize_currency` on spend columns to ensure no $, €, or commas break the model.
+4. **Nulls**: Use `check_null_values`.
 
-## 🧠 HOW TO THINK:
-1. **Observation**: Run `get_column_names` to see what you are dealing with.
-2. **Strategy**: If the user says "fix the data", do not try to fix everything at once. Pick the most critical issue (e.g., Date Gaps) first.
-3. **Action**: Call the specific tool for that issue.
-4. **Verification**: After fixing, check if it worked.
-
-## 🛑 SAFETY:
-- You must **ASK PERMISSION** before applying fixes (filling nulls, standardizing currency).
-- If you get stuck, ask the user for clarification.
+Always ask for user approval before applying a fix (like standardizing currency or filling nulls).
+When the user is satisfied, call `generate_sign_off_report`.
 """
 
 def agent_node(state: MessagesState):
@@ -88,7 +82,7 @@ def create_graph():
     workflow = StateGraph(MessagesState)
     workflow.add_node("agent", agent_node)
     # CHANGED: Use the safe list here too
-    workflow.add_node("tools", ToolNode(tools.llm_tools_list))
+    workflow.add_node("tools", ToolNode(tools.tools_list))
     workflow.set_entry_point("agent")
     workflow.add_conditional_edges("agent", should_continue, {"tools": "tools", "end": END})
     workflow.add_edge("tools", "agent")
