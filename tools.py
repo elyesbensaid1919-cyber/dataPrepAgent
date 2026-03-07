@@ -370,6 +370,20 @@ def generate_sign_off_report() -> str:
     report.append("\n## ✍️ Status: " + ("❌ NOT READY" if state.detected_issues["critical"] else "⚠️ NEEDS REVIEW" if state.detected_issues["high"] else "✅ VALIDATED & READY"))
     return "\n".join(report)
 
+
+llm_tools_list = [
+    get_column_names, 
+    auto_detect_column_types,
+    analyze_date_column, 
+    check_panel_balance, 
+    check_and_standardize_currency, 
+    standardize_date_format, 
+    fix_date_gaps, 
+    check_null_values, 
+    fix_null_values, 
+    generate_sign_off_report
+]
+
 # Tool Registry
 tools_list =[
     load_data, get_column_names, auto_detect_column_types,
